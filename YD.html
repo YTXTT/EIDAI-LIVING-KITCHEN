@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EIDAI 永大产业 · 门式框架厨房 forma（2026年7月价格改定版）精校中文可视化手册</title>
+  <style>
+    /* ==================== 设计系统变量 (日式极简工业风) ==================== */
+    :root {
+      --bg-page: #F7F7F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F0F1EF;
+      --steel-light: #E5E7EB;
+      --steel-mid: #94A3B8;
+      --steel-dark: #475569;
+      --ink: #18181B;
+      --ink-muted: #52525B;
+      --forest: #1F4E43;
+      --forest-hover: #173C33;
+      --forest-soft: #E9F2EF;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --amber-text: #92400E;
+      --border: #E4E4E7;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04);
+      --shadow-md: 0 8px 24px rgba(24, 24, 27, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==================== 顶部吸顶导航栏 (HEADER) ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top-bar {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+
+    .header-top-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-tagline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #D4D4D8;
+      font-size: 12px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      display: inline-block;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-contact-wx, .btn-contact-tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-contact-wx {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .btn-contact-wx:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-contact-wx:active, .btn-contact-tel:active { transform: scale(0.97); }
+
+    .btn-contact-tel {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+    .btn-contact-tel:hover { background: var(--forest-hover); }
+
+    .header-main {
+      padding: 12px 0;
+    }
+
+    .header-main-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .nav-links a.nav-cta {
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-weight: 600;
+    }
+    .nav-links a.nav-cta:hover {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    /* 币种与汇率条 */
+    .currency-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .currency-seg {
+      display: inline-flex;
+      background: #FFFFFF;
+      border-radius: 7px;
+      padding: 2px;
+      border: 1px solid var(--border);
+    }
+
+    .currency-seg button {
+      border: none;
+      background: transparent;
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .currency-seg button.active {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .rate-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink-muted);
+    }
+
+    .rate-box input {
+      width: 56px;
+      padding: 3px 5px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ==================== 通用版块排版 ==================== */
+    main {
+      padding: 32px 0 64px;
+    }
+
+    section {
+      margin-bottom: 64px;
+      scroll-margin-top: 128px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .section-desc {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-forest { background: var(--forest); color: #FFFFFF; }
+    .badge-soft { background: var(--forest-soft); color: var(--forest); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    .notice-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* ==================== HERO 封面与设计精髓 ==================== */
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-h1 {
+      margin: 18px 0 0;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+
+    .hero-h1 .sub-en {
+      display: block;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-top: 6px;
+    }
+
+    .hero-slogan {
+      margin: 16px 0 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .hero-copy {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 560px;
+    }
+
+    .hero-cta-row {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--forest); }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--steel-light); }
+
+    .hero-right {
+      background: linear-gradient(145deg, #F8FAFC 0%, #ECEFF2 50%, #E2E6EB 100%);
+      border-left: 1px solid var(--border);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .revision-seal {
+      align-self: flex-end;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid rgba(24, 24, 27, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .revision-seal .r-top { font-size: 8px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-muted); padding-top: 10px; }
+    .revision-seal .r-mid { font-size: 10px; font-weight: 700; color: var(--ink); line-height: 1.25; margin: 4px 0; }
+    .revision-seal .r-bot { width: 100%; background: var(--forest); color: #FDE68A; font-size: 11px; font-weight: 700; padding: 6px 0 8px; margin-top: auto; }
+
+    .hero-specs-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid rgba(24, 24, 27, 0.1);
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--steel-dark);
+      font-weight: 500;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .pillar-card {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .pillar-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .pillar-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* ==================== 横向柱状图 & 布局 Tabs ==================== */
+    .chart-card {
+      padding: 24px;
+      margin-top: 20px;
+      margin-bottom: 24px;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .chart-row:last-child { margin-bottom: 0; }
+
+    .chart-label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .bar-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    .bar-line:last-child { margin-bottom: 0; }
+
+    .bar-track {
+      flex: 1;
+      height: 12px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill-no { height: 100%; background: var(--steel-mid); border-radius: 999px; transition: width 0.4s ease; }
+    .bar-fill-with { height: 100%; background: var(--forest); border-radius: 999px; transition: width 0.4s ease; }
+
+    .bar-val {
+      min-width: 150px;
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 24px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .layout-detail-body {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .svg-stage {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    /* 数据表格 */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    thead th {
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    .num-cell { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .accent-text { color: var(--forest); font-weight: 600; }
+    .sub-price { display: block; font-size: 11px; color: var(--ink-muted); font-weight: 400; }
+
+    /* ==================== 柜体结构交互解剖图 ==================== */
+    .structure-grid {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .hotspot { cursor: pointer; transition: opacity 0.15s; }
+    .hotspot:hover rect { fill: #F0F5F3; }
+    .hotspot.active rect { fill: var(--forest-soft); stroke: var(--forest); stroke-width: 2.5; }
+
+    .zone-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .zone-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .zone-pill.active {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+    }
+
+    .opt-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    /* ==================== 移动推车 & 墙面收纳 ==================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .item-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* ==================== DIY 智能选配与实时报价器 ==================== */
+    .cfg-layout {
+      display: grid;
+      grid-template-columns: 8fr 4fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 20px;
+    }
+
+    .cfg-step {
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-head h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .choice-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .choice-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .choice-btn {
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      width: 100%;
+    }
+
+    .choice-btn:hover:not(:disabled) { background: var(--bg-subtle); }
+    .choice-btn.active {
+      background: var(--forest-soft);
+      border-color: var(--forest);
+      box-shadow: inset 0 0 0 1px var(--forest);
+    }
+    .choice-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .choice-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .choice-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+    .form-select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .addon-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .addon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .addon-chip button {
+      border: none;
+      background: transparent;
+      color: var(--forest);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    /* 右侧报价汇总黑卡 */
+    .quote-panel {
+      position: sticky;
+      top: 128px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quote-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .quote-list {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .quote-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: #D4D4D8;
+    }
+    .quote-item:last-child { margin-bottom: 0; }
+    .quote-item .q-price { color: #FFFFFF; font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+
+    .quote-totals {
+      padding: 16px 0;
+    }
+
+    .quote-cny-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 10px;
+    }
+
+    .btn-copy-quote {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: #34D399;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-copy-quote:hover { background: #2BB884; }
+
+    .btn-tel-quote {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* ==================== 原厂声明 & 底部联系卡片 ==================== */
+    .notice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .notice-card {
+      padding: 22px;
+    }
+
+    .notice-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .notice-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .notice-card li { margin-bottom: 6px; }
+
+    .site-footer {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 56px 0 36px;
+    }
+
+    .footer-cta-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-contact-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-btn-wx, .footer-btn-tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s;
+    }
+    .footer-btn-wx:active, .footer-btn-tel:active { transform: scale(0.98); }
+
+    .footer-btn-wx { background: #FFFFFF; color: var(--ink); }
+    .footer-btn-tel { background: var(--forest); color: #FFFFFF; }
+
+    .footer-meta {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #A1A1AA;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: var(--forest);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ==================== 响应式适配 ==================== */
+    @media (max-width: 1024px) {
+      .hero-card, .layout-detail-body, .structure-grid, .cfg-layout { grid-template-columns: 1fr; }
+      .hero-right { border-left: none; border-top: 1px solid var(--border); }
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col-grid, .notice-grid { grid-template-columns: 1fr; }
+      .quote-panel { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-left { padding: 24px; }
+      .hero-h1 { font-size: 28px; }
+      .pillars-grid, .choice-grid-3, .choice-grid-2 { grid-template-columns: 1fr; }
+      .chart-row { grid-template-columns: 1fr; gap: 6px; }
+      .bar-val { min-width: auto; }
+      .footer-cta-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 顶部吸顶导航栏 ==================== -->
+  <header class="site-header">
+    <div class="header-top-bar">
+      <div class="container header-top-inner">
+        <div class="brand-tagline">
+          <span class="status-dot"></span>
+          <span>EIDAI 永大产业 · 门式框架厨房 forma 中文精校手册（2026年7月1日起接单适用新价）</span>
+        </div>
+        <div class="contact-actions">
+          <button type="button" class="btn-contact-wx" onclick="copyWeChat()" title="点击复制微信号 7666000">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#34D399"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03z"/></svg>
+            <span>微信：7666000（点击复制）</span>
+          </button>
+          <a href="tel:13456777577" class="btn-contact-tel" title="点击拨打电话 13456777577">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>联系电话：13456777577（点击拨打）</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-main-inner">
+        <a href="#hero" class="brand-logo">
+          <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+            <path d="M5 9L35 5V18H31V9.5L9 12.3V18H5V9Z" fill="#18181B"/>
+            <path d="M5 22H9V28.5L31 31.3V24.5L18 22.8V21H35V35L5 31V22Z" fill="#94A3B8"/>
+          </svg>
+          <div>
+            <div class="brand-title">门式框架厨房 forma</div>
+            <div class="brand-sub">GATESTYLE KITCHEN forma · 永大产业 EIDAI</div>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#hero">设计精髓</a>
+          <a href="#layouts">6大布局与价格</a>
+          <a href="#structure">柜体结构</a>
+          <a href="#options">推车与墙面收纳</a>
+          <a href="#configurator" class="nav-cta">DIY 选配报价器</a>
+          <a href="#notice">安全与声明</a>
+        </nav>
+
+        <div class="currency-bar">
+          <div class="currency-seg">
+            <button type="button" data-curr="JPY" onclick="setCurrency('JPY')">日元 JPY</button>
+            <button type="button" data-curr="CNY" onclick="setCurrency('CNY')">人民币 CNY</button>
+            <button type="button" data-curr="BOTH" onclick="setCurrency('BOTH')">双币对照</button>
+          </div>
+          <div class="rate-box">
+            <span>100 JPY =</span>
+            <input id="rate-input" type="number" step="0.05" min="1" max="15" value="4.80" oninput="updateRate(this.value)" />
+            <span>CNY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== HERO & 产品设计精髓 ==================== -->
+    <section id="hero">
+      <div class="card hero-card">
+        <div class="hero-left">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="badge badge-forest">2026年7月1日起接单适用新价（价格改定版）</span>
+              <span class="badge badge-neutral mono">J682Je2607ed 第2版</span>
+            </div>
+            <h1 class="hero-h1">
+              永大产业 · 门式框架厨房 forma
+              <span class="sub-en">EIDAI LIVING KITCHEN · GATESTYLE KITCHEN forma</span>
+            </h1>
+            <p class="hero-slogan">客厅式厨房，成为家人的欢聚广场。</p>
+            <p class="hero-copy">
+              打破传统落地箱体橱柜的厚重压抑感，以约 20mm 纤薄门式框架构筑厨下宽敞开放空间。本手册依据永大产业株式会社 2026 年 7 月价格改定版全套 6 页官方目录精校汉化，提供精准尺寸解析、易错勘误提示与实时 DIY 选配报价。
+            </p>
+          </div>
+          <div class="hero-cta-row">
+            <a href="#configurator" class="btn-primary">开始 DIY 选配报价 →</a>
+            <a href="#layouts" class="btn-secondary">查看 6 大布局与价格矩阵</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="revision-seal">
+            <div class="r-top">PRICE REVISION</div>
+            <div class="r-mid">2026年7月1日<br/>接单适用新价</div>
+            <div class="r-bot">价格改定版</div>
+          </div>
+
+          <svg viewBox="0 0 360 175" style="width:100%; height:auto; margin:16px 0;" fill="none">
+            <line x1="12" y1="152" x2="348" y2="152" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="34" y="64" width="4" height="88" fill="#475569"/>
+            <rect x="322" y="64" width="4" height="88" fill="#475569"/>
+            <line x1="34" y1="151" x2="66" y2="151" stroke="#475569" stroke-width="2"/>
+            <line x1="294" y1="151" x2="326" y2="151" stroke="#475569" stroke-width="2"/>
+            <rect x="28" y="58" width="304" height="6" rx="1" fill="#18181B"/>
+            <rect x="34" y="64" width="292" height="24" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+            <line x1="115" y1="64" x2="115" y2="88" stroke="#CBD5E1"/>
+            <line x1="198" y1="64" x2="198" y2="88" stroke="#CBD5E1"/>
+            <line x1="144" y1="70" x2="168" y2="70" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+            <line x1="242" y1="70" x2="278" y2="70" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+            <rect x="215" y="88" width="76" height="64" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+            <path d="M254 58V36C254 29 266 29 266 36V42" stroke="#18181B" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="52" y="55" width="46" height="3" fill="#475569"/>
+            <line x1="18" y1="58" x2="18" y2="64" stroke="#1F4E43" stroke-width="2"/>
+            <text x="4" y="52" fill="#1F4E43" font-size="9" font-weight="700">约20mm</text>
+            <line x1="340" y1="58" x2="340" y2="152" stroke="#475569" stroke-dasharray="3 2"/>
+            <text x="328" y="110" fill="#475569" font-size="9" font-weight="600" transform="rotate(90 342 110)">H864mm</text>
+          </svg>
+
+          <div class="hero-specs-footer">
+            <span>约 20mm 无噪极简框架</span>
+            <span>全不锈钢耐用柜体</span>
+            <span>F☆☆☆☆ 环保标准</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 产品设计精髓 4 卡片 -->
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">01</div>
+          <h3>无噪极简设计（Noiseless Design）</h3>
+          <p>台面与门式框架可视正面厚度统一精简至约 <strong>20mm</strong>，以极简框架构筑厨下宽敞开放空间，视觉通透轻盈，如客厅家具般自然融入。</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">02</div>
+          <h3>全不锈钢耐用柜体</h3>
+          <p>核心柜体采用耐高温、耐油污不锈钢材质，标配不锈钢台面（可选震动拉丝纹等）与方形不锈钢水槽，亦可升级温润木纹/石纹美耐板台面。</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">03</div>
+          <h3>灵活尺度与人体工学高度</h3>
+          <p>目录标准操作台高 <strong>864mm</strong>（另支持 900mm 定制参考），涵盖一字型、半岛型、岛台型、二字型（双排）及配套餐边柜全系列组合。</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">04</div>
+          <h3>公寓翻新友好设计</h3>
+          <p>针对旧房与公寓改造，贴心提供<strong>横向排水管遮蔽罩</strong>、<strong>400mm 浅进深移动推车</strong>、厨余垃圾处理器适配水槽等实用选配。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块 1：6大布局方案对比与价格矩阵 ==================== -->
+    <section id="layouts">
+      <span class="section-kicker">PLAN VARIATIONS · 目录第 2~3 页</span>
+      <h2 class="section-title">6 大布局方案对比 · 尺寸示意图与完整价目表</h2>
+      <p class="section-desc">所有价格均为日本厂商建议零售价（不含日本消费税及安装施工费），支持顶部切换日元 / 人民币 / 双币对照。</p>
+
+      <!-- 横向条形对比图 -->
+      <div class="card chart-card">
+        <div class="chart-header">
+          <strong style="font-size:15px;">五大主厨布局起步价对比（标准级 1 级门板基准）</strong>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background:var(--steel-mid);"></i>无洗碗机</span>
+            <span><i class="legend-dot" style="background:var(--forest);"></i>含嵌入式洗碗机</span>
+          </div>
+        </div>
+        <div id="layout-chart"></div>
+      </div>
+
+      <!-- 6 大方案 Tab 与详情 -->
+      <div class="card" style="overflow:hidden;">
+        <div class="tabs-bar" id="layout-tabs"></div>
+        <div class="layout-detail-body" id="layout-detail"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块 2：交互式柜体结构与通用配置 ==================== -->
+    <section id="structure">
+      <span class="section-kicker">CABINET STRUCTURE · 目录第 4 页</span>
+      <h2 class="section-title">交互式柜体结构与通用配置解剖图</h2>
+      <p class="section-desc">点击下方门式框架厨房正面立面图中的任意功能区块，查看标配与升级选配明细。</p>
+
+      <div class="card structure-grid">
+        <div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 640 270" style="width:100%; height:auto;" fill="none">
+              <line x1="16" y1="242" x2="624" y2="242" stroke="#CBD5E1" stroke-width="2"/>
+              <rect x="34" y="102" width="8" height="140" fill="#475569"/>
+              <rect x="598" y="102" width="8" height="140" fill="#475569"/>
+              <rect x="28" y="92" width="584" height="10" rx="1" fill="#18181B"/>
+              <rect x="78" y="84" width="92" height="8" rx="1" fill="#475569"/>
+              <path d="M466 92V48C466 32 490 32 490 48V62" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+
+              <g id="hs-heater" class="hotspot" onclick="selectZone('heater')">
+                <rect x="34" y="102" width="212" height="50" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+                <line x1="176" y1="102" x2="176" y2="152" stroke="#CBD5E1"/>
+                <line x1="194" y1="114" x2="228" y2="114" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="105" y="132" text-anchor="middle" fill="#18181B" font-size="13" font-weight="700">炉灶柜</text>
+                <text x="211" y="135" text-anchor="middle" fill="#52525B" font-size="10">旁抽屉</text>
+              </g>
+
+              <g id="hs-drawer" class="hotspot" onclick="selectZone('drawer')">
+                <rect x="248" y="102" width="116" height="50" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+                <line x1="286" y1="114" x2="326" y2="114" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="306" y="133" text-anchor="middle" fill="#18181B" font-size="13" font-weight="700">抽屉柜</text>
+              </g>
+
+              <g id="hs-sink" class="hotspot" onclick="selectZone('sink')">
+                <rect x="366" y="102" width="240" height="50" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+                <line x1="452" y1="114" x2="520" y2="114" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="486" y="133" text-anchor="middle" fill="#18181B" font-size="13" font-weight="700">水槽柜（下翻式刀架）</text>
+              </g>
+
+              <g id="hs-plumbing" class="hotspot" onclick="selectZone('plumbing')">
+                <rect x="366" y="154" width="154" height="88" fill="#EEF1F4" stroke="#94A3B8" stroke-width="1.5"/>
+                <text x="443" y="200" text-anchor="middle" fill="#18181B" font-size="13" font-weight="700">管道柜</text>
+                <text x="443" y="218" text-anchor="middle" fill="#52525B" font-size="11">检修盖板 / 抽屉款</text>
+              </g>
+
+              <text x="192" y="204" text-anchor="middle" fill="#94A3B8" font-size="12">厨下开放空间（适配移动推车 / 洗碗机 / 三层抽屉）</text>
+            </svg>
+            <div class="zone-pills">
+              <button type="button" class="zone-pill" data-zone="heater" onclick="selectZone('heater')">炉灶柜</button>
+              <button type="button" class="zone-pill" data-zone="drawer" onclick="selectZone('drawer')">抽屉柜</button>
+              <button type="button" class="zone-pill" data-zone="sink" onclick="selectZone('sink')">水槽柜</button>
+              <button type="button" class="zone-pill" data-zone="plumbing" onclick="selectZone('plumbing')">管道柜</button>
+            </div>
+          </div>
+        </div>
+        <div id="zone-detail"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 模块 3：厨下移动推车与墙面收纳件 ==================== -->
+    <section id="options">
+      <span class="section-kicker">WAGON &amp; WALL ITEMS · 目录第 5~6 页</span>
+      <h2 class="section-title">厨下移动推车与墙面收纳件</h2>
+      <p class="section-desc">充分利用门式框架厨下开放空间与墙面垂直空间，清晰区分各款壁挂搁板的施工套件构成。</p>
+
+      <div class="notice-amber" style="margin-top:18px;">
+        <strong>施工避坑提示（移动推车进深）：</strong>※若现场燃气管明装外露，或安装了<strong>横向排水管遮蔽罩（横排配管盖板）</strong>，请选用<strong>进深 400mm</strong> 的型号（砧板收纳推车与垃圾袋收纳推车的 W450 / W750 均提供进深 400mm 浅款）。
+      </div>
+
+      <h3 style="margin:28px 0 0; font-size:18px;">一、厨下移动推车（第 5 页）</h3>
+      <div class="two-col-grid" id="wagons-container"></div>
+
+      <h3 style="margin:36px 0 0; font-size:18px;">二、墙面收纳件（第 6 页）</h3>
+      <div id="wall-container" style="margin-top:16px; display:flex; flex-direction:column; gap:20px;"></div>
+    </section>
+
+    <!-- ==================== 模块 4：DIY 智能选配与实时报价器 ==================== -->
+    <section id="configurator">
+      <span class="section-kicker">INTERACTIVE CONFIGURATOR</span>
+      <h2 class="section-title">DIY 智能选配与实时报价器</h2>
+      <p class="section-desc">自由组合主厨布局、餐边柜、多款移动推车与墙面收纳件（自动匹配并计入对应面宽的施工套件费），一键复制配置清单发微信咨询。</p>
+
+      <div class="cfg-layout">
+        <div>
+          <!-- Step 1 -->
+          <div class="card cfg-step">
+            <div class="step-head"><span class="step-num">1</span><h3>选择主厨布局与面宽（总宽）</h3></div>
+            <div class="choice-grid-3" id="cfg-layouts"></div>
+            <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+              <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:8px;">可选面宽（总宽）</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;" id="cfg-widths"></div>
+            </div>
+          </div>
+
+          <!-- Step 2 & 3 -->
+          <div class="two-col-grid" style="margin-top:0; margin-bottom:18px;">
+            <div class="card cfg-step" style="margin-bottom:0;">
+              <div class="step-head"><span class="step-num">2</span><h3>嵌入式洗碗机配置</h3></div>
+              <div class="choice-grid-2" id="cfg-dw"></div>
+            </div>
+            <div class="card cfg-step" style="margin-bottom:0;">
+              <div class="step-head"><span class="step-num">3</span><h3>门板系列等级</h3></div>
+              <div class="choice-grid-2" id="cfg-grade"></div>
+            </div>
+          </div>
+
+          <!-- Step 4 & 5 -->
+          <div class="two-col-grid" style="margin-top:0; margin-bottom:18px;">
+            <div class="card cfg-step" style="margin-bottom:0;">
+              <div class="step-head"><span class="step-num">4</span><h3>台面材质（标配不锈钢 / 升级美耐板）</h3></div>
+              <div style="display:flex; flex-direction:column; gap:8px;" id="cfg-worktop"></div>
+            </div>
+            <div class="card cfg-step" style="margin-bottom:0;">
+              <div class="step-head"><span class="step-num">5</span><h3>选配三层抽屉 &amp; 管道柜升级</h3></div>
+              <div style="display:flex; flex-direction:column; gap:8px;" id="cfg-drawer3"></div>
+              <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);" id="cfg-plumbing"></div>
+            </div>
+          </div>
+
+          <!-- Step 6: 叠加餐边柜、移动推车（支持多选）、墙面收纳（自动含套件） -->
+          <div class="card cfg-step">
+            <div class="step-head"><span class="step-num">6</span><h3>自由叠加：餐边柜 / 移动推车（可多选）/ 墙面收纳件</h3></div>
+
+            <!-- 餐边柜 -->
+            <div style="padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:16px;">
+              <div style="font-size:13px; font-weight:700; margin-bottom:8px;">配套餐边柜 / 备餐柜</div>
+              <div class="choice-grid-3">
+                <select id="cb-type" class="form-select" onchange="updateCupboardAddon()">
+                  <option value="none">不加购餐边柜</option>
+                  <option value="1d">单层抽屉备餐台</option>
+                  <option value="3d">三层抽屉备餐台</option>
+                </select>
+                <select id="cb-width" class="form-select" onchange="updateCupboardAddon()">
+                  <option value="1500">面宽 1500mm</option>
+                  <option value="1800">面宽 1800mm</option>
+                </select>
+                <select id="cb-mel" class="form-select" onchange="updateCupboardAddon()">
+                  <option value="no">标配不锈钢台面 (+¥0)</option>
+                  <option value="yes">升级美耐板台面</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 移动推车（多选添加） -->
+            <div style="padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:16px;">
+              <div style="font-size:13px; font-weight:700; margin-bottom:8px;">厨下移动推车（支持多选添加，同步主厨门板等级）</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <select id="wagon-picker" class="form-select" style="flex:1; min-width:220px;">
+                  <option value="board_450">砧板收纳推车 · W450</option>
+                  <option value="board_600">砧板收纳推车 · W600</option>
+                  <option value="board_750">砧板收纳推车 · W750</option>
+                  <option value="trash_450">垃圾袋收纳推车 · W450</option>
+                  <option value="trash_600">垃圾袋收纳推车 · W600</option>
+                  <option value="trash_750">垃圾袋收纳推车 · W750</option>
+                  <option value="wire_450">开放式网篮推车 · W450</option>
+                  <option value="long_900">加长款移动推车 · W900</option>
+                  <option value="long_1050">加长款移动推车 · W1050</option>
+                  <option value="long_1300">加长款移动推车 · W1300</option>
+                  <option value="long_1450">加长款移动推车 · W1450</option>
+                </select>
+                <button type="button" class="btn-secondary" style="padding:8px 16px;" onclick="addWagonToQuote()">+ 添加到清单</button>
+              </div>
+              <div class="addon-chip-list" id="selected-wagons-chips"></div>
+            </div>
+
+            <!-- 墙面收纳件（自动计入施工套件） -->
+            <div>
+              <div style="font-size:13px; font-weight:700; margin-bottom:8px;">墙面收纳件（选择壁挂搁板时自动匹配并计入对应面宽施工套件费）</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <select id="wall-picker" class="form-select" style="flex:1; min-width:220px;">
+                  <option value="ss_600">开放式搁板(不锈钢) W600 + 施工套件</option>
+                  <option value="ss_900">开放式搁板(不锈钢) W900 + 施工套件</option>
+                  <option value="ss_1200">开放式搁板(不锈钢) W1200 + 施工套件</option>
+                  <option value="ss_1500">开放式搁板(不锈钢) W1500 + 施工套件</option>
+                  <option value="ss_1800">开放式搁板(不锈钢) W1800 + 施工套件</option>
+                  <option value="mel_600">开放式搁板(美耐板壁挂) W600 + 施工套件</option>
+                  <option value="mel_900">开放式搁板(美耐板壁挂) W900 + 施工套件</option>
+                  <option value="mel_1200">开放式搁板(美耐板壁挂) W1200 + 施工套件</option>
+                  <option value="mel_1800">开放式搁板(美耐板壁挂) W1800 + 施工套件</option>
+                  <option value="box_600">开放式置物架(美耐板框体独立款) W600</option>
+                  <option value="box_750">开放式置物架(美耐板框体独立款) W750</option>
+                  <option value="box_900">开放式置物架(美耐板框体独立款) W900</option>
+                  <option value="cab_std_600">上翻门吊柜·普通(非阻燃)款 W600</option>
+                  <option value="cab_std_900">上翻门吊柜·普通(非阻燃)款 W900</option>
+                  <option value="cab_fire_600">上翻门吊柜·阻燃(不燃)款 W600</option>
+                  <option value="cab_fire_900">上翻门吊柜·阻燃(不燃)款 W900</option>
+                </select>
+                <button type="button" class="btn-secondary" style="padding:8px 16px;" onclick="addWallToQuote()">+ 添加到清单</button>
+              </div>
+              <div class="addon-chip-list" id="selected-walls-chips"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧吸顶实时报价单 -->
+        <aside class="quote-panel">
+          <div class="quote-head">
+            <div>
+              <div style="font-size:11px; letter-spacing:0.1em; color:#34D399; font-weight:700;">LIVE ESTIMATE</div>
+              <div style="font-size:17px; font-weight:700; margin-top:2px;">实时配置报价清单</div>
+            </div>
+            <button type="button" onclick="resetConfig()" style="background:none; border:none; color:#A1A1AA; font-size:12px; text-decoration:underline; cursor:pointer;">重置配置</button>
+          </div>
+
+          <div class="quote-list" id="quote-items"></div>
+
+          <div class="quote-totals">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <span style="font-size:12px; color:#A1A1AA;">日元建议零售价合计（不含税）</span>
+              <span id="q-jpy" class="mono" style="font-size:20px; font-weight:700;">¥0</span>
+            </div>
+            <div class="quote-cny-box">
+              <div>
+                <div style="font-size:12px; font-weight:700; color:#34D399;">人民币估算参考价</div>
+                <div style="font-size:11px; color:#A1A1AA; margin-top:2px;">按当前汇率 100 JPY = <span id="q-rate">4.80</span> CNY</div>
+              </div>
+              <span id="q-cny" class="mono" style="font-size:22px; font-weight:700; color:#34D399;">¥0</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-copy-quote" onclick="copyQuoteList()">一键复制完整配置清单（发微信 7666000）</button>
+          <a href="tel:13456777577" class="btn-tel-quote">或直接致电：13456777577（点击拨打）</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 模块 5：原厂安全须知、环保标准与目录声明 ==================== -->
+    <section id="notice">
+      <span class="section-kicker">OFFICIAL NOTICE · 目录第 6 页</span>
+      <h2 class="section-title">原厂安全须知、环保标准与目录声明</h2>
+
+      <div class="notice-grid">
+        <div class="card notice-card">
+          <h3>价格与环保认证</h3>
+          <ul>
+            <li>本目录所载产品与价格为 <strong>2026年7月1日起接单适用新价（价格改定版）</strong>。</li>
+            <li>所示价格均为厂商<strong>建议零售价（不含日本消费税及安装施工费）</strong>。</li>
+            <li>建筑基准法内饰管制对象产品全面符合 <strong>F☆☆☆☆（日本建筑基准法最高级低甲醛环保标准）</strong>，挥发性有机物降低对策产品标注低 VOC 标识；JAS 规定地板/墙材按 JAS 标准标注。</li>
+          </ul>
+        </div>
+        <div class="card notice-card">
+          <h3>安全安装与使用须知</h3>
+          <ul>
+            <li>部分产品对使用用途与安装场所存在限定，选型前请务必确认用途，切勿用于非规定用途。</li>
+            <li>使用前请务必仔细阅读随附《使用说明书》，或向销售商、施工方咨询正确使用方法。</li>
+            <li>部分产品需由专业人员安装；未按随附《安装说明书》规范安装可能引发安全事故，由此导致的退换货原厂恕不受理。</li>
+          </ul>
+        </div>
+        <div class="card notice-card">
+          <h3>目录声明与日本原厂信息</h3>
+          <ul>
+            <li>目录图面为结构与形状示意图，非精确施工图；印刷或屏幕显示色与实物可能存在细微色差。</li>
+            <li>产品规格、价格及刊载内容如有变更恕不另行通知；本目录著作权归永大产业株式会社所有。</li>
+            <li><strong>日本原厂：</strong>永大产业株式会社 · 客服中心 0120-685-110（工作日 9:00~17:00，双休、法定节假日及夏季/年末年始休假） · 目录编号 <span class="mono">J682Je2607ed第2版</span>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 底部专属联系卡片与页脚 ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta-card">
+        <div style="max-width:540px;">
+          <span class="badge" style="background:rgba(52,211,153,0.16); color:#34D399; margin-bottom:10px;">中文选配与落地服务</span>
+          <h2 style="margin:0; font-size:26px; font-weight:700;">咨询永大 forma 落地报价与施工图纸</h2>
+          <p style="margin:8px 0 0; font-size:14px; color:#A1A1AA;">
+            欢迎添加微信发送您的选配清单或户型图，亦可直接致电沟通尺寸对接、水电点位与安装落地方案。
+          </p>
+        </div>
+        <div class="footer-contact-group">
+          <button type="button" class="footer-btn-wx" onclick="copyWeChat()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#07C160"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03z"/></svg>
+            <div style="text-align:left;">
+              <div style="font-size:12px; color:#52525B; font-weight:600;">微信咨询（点击复制）</div>
+              <div class="mono" style="font-size:20px; font-weight:700; line-height:1.1;">7666000</div>
+            </div>
+          </button>
+
+          <a href="tel:13456777577" class="footer-btn-tel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div style="text-align:left;">
+              <div style="font-size:12px; color:#A7F3D0; font-weight:600;">联系电话（点击拨打）</div>
+              <div class="mono" style="font-size:20px; font-weight:700; line-height:1.1;">13456777577</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>EIDAI 永大产业 · 门式框架厨房 forma（GATESTYLE KITCHEN forma）精校中文可视化手册</span>
+        <span>依据官方目录 J682Je2607ed 第2版（2026年7月1日起接单适用新价）</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast 提示框 -->
+  <div id="toast" class="toast">微信号 7666000 已复制，去微信添加咨询</div>
+
+  <script>
+    // ==================== 1. 状态与 100% 精准目录数据 ====================
+    const state = {
+      currency: 'BOTH', // 'JPY' | 'CNY' | 'BOTH'
+      ratePer100: 4.80, // 100 JPY = 4.80 CNY
+      activeLayout: 'type_i',
+      activeZone: 'heater',
+      cfg: {
+        layout: 'type_i',
+        width: '2550',
+        dw: false,
+        grade: 'g1',
+        worktop: 'ss',
+        drawer3: 'none',
+        plumbing: 'cover',
+        cupboard: { type: 'none', width: '1500', mel: 'no' },
+        wagons: [],
+        walls: [],
+      },
+    };
+
+    const LAYOUTS = [
+      {
+        id: 'type_i',
+        name: '一字型',
+        short: '一字型',
+        dims: '进深 650mm × 高 864mm ｜ 面宽 2400 / 2550 / 2700mm',
+        desc: '经典靠墙一字排布，动线流畅紧凑，适合各类中小户型与现代开放式餐厨。',
+        badgeNote: '重要提示：原册示意图以面宽 2550mm 为例，但封面起步价 ¥1,678,900～ / ¥2,202,500～ 实际对应【面宽 2400mm · 标准级 1 级门板】（面宽 2550mm 1 级实为 ¥1,702,600 / ¥2,227,100）。',
+        widths: ['2400', '2550', '2700'],
+        startNoDw: 1678900,
+        startWithDw: 2202500,
+        noDw: {
+          g2: { '2400': 1758100, '2550': 1781800, '2700': 1799500 },
+          g1: { '2400': 1678900, '2550': 1702600, '2700': 1720300 },
+          mel: { '2400': 187200, '2550': 188500, '2700': 189500 },
+          d450: { g2: { '2400': 165500, '2550': 170600, '2700': 173300 }, g1: { '2400': 173200, '2550': 174100, '2700': 175500 } },
+          d600: { g2: { '2400': null, '2550': 167900, '2700': 178400 }, g1: { '2400': null, '2550': 175600, '2700': 181900 } },
+        },
+        withDw: {
+          g2: { '2400': 2269600, '2550': 2298400, '2700': 2318800 },
+          g1: { '2400': 2202500, '2550': 2227100, '2700': 2246200 },
+          mel: { '2400': 187200, '2550': 188500, '2700': 189500 },
+        },
+      },
+      {
+        id: 'peninsula',
+        name: '半岛型（单侧靠墙）',
+        short: '半岛型',
+        dims: '面宽 2573mm × 进深 900mm × 高 864mm',
+        desc: '单侧靠墙、三面开放的餐厨互动布局，900mm 宽进深台面便于备餐与家人围坐交流。',
+        widths: ['2573'],
+        startNoDw: 2065500,
+        startWithDw: 2598000,
+        noDw: {
+          g2: { '2573': 2154600 }, g1: { '2573': 2065500 }, mel: { '2573': 221400 },
+          d450: { g2: { '2573': 183200 }, g1: { '2573': 182100 } },
+          d600: { g2: { '2573': 186200 }, g1: { '2573': 185100 } },
+        },
+        withDw: { g2: { '2573': 2683800 }, g1: { '2573': 2598000 }, mel: { '2573': 221400 } },
+      },
+      {
+        id: 'island',
+        name: '岛台型（四面独立）',
+        short: '岛台型',
+        dims: '面宽 2596mm × 进深 900mm × 高 864mm',
+        desc: '四面独立洄游动线，全开放社交厨房核心，实现多人协作备餐与客厅视觉一体化。',
+        widths: ['2596'],
+        startNoDw: 2189100,
+        startWithDw: 2721600,
+        noDw: {
+          g2: { '2596': 2281500 }, g1: { '2596': 2189100 }, mel: { '2596': 228000 },
+          d450: { g2: { '2596': 183200 }, g1: { '2596': 182100 } },
+          d600: { g2: { '2596': 186200 }, g1: { '2596': 185100 } },
+        },
+        withDw: { g2: { '2596': 2810700 }, g1: { '2596': 2721600 }, mel: { '2596': 228000 } },
+      },
+      {
+        id: 'ii_peninsula',
+        name: '二字型（双排）· 水槽侧半岛式',
+        short: '二字型·水槽半岛',
+        dims: '炉灶侧 1800×650×864mm ｜ 水槽侧 1823×900×864mm',
+        desc: '洗切与烹饪分区独立，转身即可衔接动线，兼顾油烟控制与开放式客厅视野。',
+        badgeNote: '原册勘误提示：原日文手册第 3 页图示处将下方含洗碗机方案（¥2,967,700～）误印为“食器洗い乾燥機なし”，经对照下方价目表已修正为【含嵌入式洗碗机】。',
+        widths: ['1800'],
+        startNoDw: 2462300,
+        startWithDw: 2967700,
+        noDw: {
+          g2: { '1800': 2607500 }, g1: { '1800': 2462300 }, mel: { '1800': 336700 },
+          d450: { g2: { '1800': 152800 }, g1: { '1800': 155000 } },
+          d600: { g2: { '1800': 143000 }, g1: { '1800': 149600 } },
+        },
+        withDw: { g2: { '1800': 3106300 }, g1: { '1800': 2967700 }, mel: { '1800': 336700 } },
+      },
+      {
+        id: 'ii_island',
+        name: '二字型（双排）· 水槽侧岛台式',
+        short: '二字型·水槽岛台',
+        dims: '炉灶侧 1800×650×864mm ｜ 水槽侧 1846×900×864mm',
+        desc: '水槽侧采用四面独立岛台设计，炉灶侧靠墙高效排烟，适合宽敞大平层与别墅空间。',
+        widths: ['1800'],
+        startNoDw: 2529200,
+        startWithDw: 3034600,
+        noDw: {
+          g2: { '1800': 2677700 }, g1: { '1800': 2529200 }, mel: { '1800': 343300 },
+          d450: { g2: { '1800': 152800 }, g1: { '1800': 155000 } },
+          d600: { g2: { '1800': 143000 }, g1: { '1800': 149600 } },
+        },
+        withDw: { g2: { '1800': 3176500 }, g1: { '1800': 3034600 }, mel: { '1800': 343300 } },
+      },
+      {
+        id: 'cupboard',
+        name: '餐边柜 / 备餐柜',
+        short: '餐边柜 / 备餐柜',
+        dims: '可选面宽 1500mm / 1800mm（单层抽屉 / 三层抽屉备餐台）',
+        desc: '与 forma 主厨同款门式框架与 20mm 极薄台面，统一全屋视觉语言并扩充小家电与餐具收纳。',
+        badgeNote: '重要提示：原册示意图以面宽 1800mm 为例，但起步价 ¥502,400～ / ¥634,000～ 实际对应【面宽 1500mm · 标准级 1 级门板】（面宽 1800mm 1 级实为 ¥515,900 / ¥646,100）。',
+        isCupboard: true,
+        d1: { g2: { '1500': 591200, '1800': 602000 }, g1: { '1500': 502400, '1800': 515900 }, mel: { '1500': 49200, '1800': 46500 } },
+        d3: { g2: { '1500': 722800, '1800': 732200 }, g1: { '1500': 634000, '1800': 646100 }, mel: { '1500': 49200, '1800': 46500 } },
+      },
+    ];
+
+    const ZONES = {
+      heater: {
+        title: '炉灶柜（适配燃气灶 / IH 电磁炉）',
+        tag: '标配 +¥0',
+        desc: '位于炉灶下方，提供两种实用与极简外观方案（均无需加价）：',
+        opts: [
+          { name: '【标配】炉灶旁抽屉', price: 0, note: '炉灶一侧配置浅抽屉，便于随手收纳调味瓶与常用料理工具。' },
+          { name: '炉灶前挡板', price: 0, note: '一体化无抽屉前饰面板，遮挡灶具机身，外观更为平整利落。' },
+        ],
+        warn: '※面宽 2400mm 无洗碗机方案、面宽 2400mm 配 450mm 宽洗碗机方案、面宽 2400/2550mm 配 600mm 宽洗碗机方案，均不配备炉灶旁抽屉。',
+      },
+      drawer: {
+        title: '抽屉柜（备餐区下方）',
+        tag: '标配 +¥0',
+        desc: '位于炉灶与水槽之间的核心备餐区下方，保持厨下悬空通透感。',
+        opts: [
+          { name: '【标配】单层抽屉', price: 0, note: '用于收纳餐具、保鲜膜与高频烹饪小件；无洗碗机方案另可选配落地三层抽屉（W450 / W600）。' },
+        ],
+        warn: '',
+      },
+      sink: {
+        title: '水槽柜（洗涤区）',
+        tag: '标配 +¥0',
+        desc: '充分利用水槽前方狭长空间，兼顾拿取便利与外观极简。',
+        opts: [
+          { name: '【标配】下翻式刀架', price: 0, note: '位于水槽前饰板处，向前下方翻转开合拿取刀具，闭合后隐形无凸起。' },
+        ],
+        warn: '',
+      },
+      plumbing: {
+        title: '管道柜（水槽下方独立柜体）',
+        tag: '可升级 +¥33,000',
+        desc: '用于美观遮蔽水槽下方的上下水管道，提供两种形式可选：',
+        opts: [
+          { name: '【标配】检修盖板款', price: 0, note: '极简纯平盖板遮蔽排水管道，方便后期检修维护。' },
+          { name: '【选配】抽屉款', price: 33000, note: '将管道前方空间转化为实用抽屉，轻松收纳清洁剂与垃圾袋。' },
+        ],
+        warn: '',
+      },
+    };
+
+    const WAGONS = [
+      {
+        name: '砧板收纳推车',
+        start: 90600,
+        meta: '标准进深 500mm（宽 450 / 750mm 可选进深 400mm 浅款）',
+        cols: ['W450', 'W600', 'W750'],
+        rows: [
+          { label: '升级款 2 级', vals: [100700, 112200, 118800] },
+          { label: '标准级 1 级', vals: [90600, 101000, 107000] },
+        ],
+      },
+      {
+        name: '垃圾袋收纳推车',
+        start: 90600,
+        meta: '标准进深 500mm（宽 450 / 750mm 可选进深 400mm 浅款）',
+        cols: ['W450', 'W600', 'W750'],
+        rows: [
+          { label: '升级款 2 级', vals: [100700, 112200, 118800] },
+          { label: '标准级 1 级', vals: [90600, 101000, 107000] },
+        ],
+      },
+      {
+        name: '开放式网篮推车',
+        start: 115000,
+        meta: '不锈钢台面 + 双层透气网篮，适配咖啡器具与蔬果收纳',
+        cols: ['W450（统一规格）'],
+        rows: [{ label: '统一售价', vals: [115000] }],
+      },
+      {
+        name: '加长款移动推车',
+        start: 273800,
+        meta: '进深 600mm，双层大尺寸不锈钢移动长桌，可作为辅助备餐岛',
+        cols: ['W900', 'W1050', 'W1300', 'W1450'],
+        rows: [
+          { label: '升级款 2 级', vals: [304300, 309100, 317900, 326300] },
+          { label: '标准级 1 级', vals: [273800, 278200, 286200, 293600] },
+        ],
+      },
+    ];
+
+    const WAGON_CATALOG = {
+      board_450: { name: '砧板收纳推车 (W450)', g1: 90600, g2: 100700 },
+      board_600: { name: '砧板收纳推车 (W600)', g1: 101000, g2: 112200 },
+      board_750: { name: '砧板收纳推车 (W750)', g1: 107000, g2: 118800 },
+      trash_450: { name: '垃圾袋收纳推车 (W450)', g1: 90600, g2: 100700 },
+      trash_600: { name: '垃圾袋收纳推车 (W600)', g1: 101000, g2: 112200 },
+      trash_750: { name: '垃圾袋收纳推车 (W750)', g1: 107000, g2: 118800 },
+      wire_450: { name: '开放式网篮推车 (W450)', g1: 115000, g2: 115000 },
+      long_900: { name: '加长款移动推车 (W900)', g1: 273800, g2: 304300 },
+      long_1050: { name: '加长款移动推车 (W1050)', g1: 278200, g2: 309100 },
+      long_1300: { name: '加长款移动推车 (W1300)', g1: 286200, g2: 317900 },
+      long_1450: { name: '加长款移动推车 (W1450)', g1: 293600, g2: 326300 },
+    };
+
+    const WALL_CATALOG = {
+      ss_600: { name: '开放式搁板(不锈钢) W600 + 施工套件', g1: 61500 + 7000, g2: 61500 + 7000 },
+      ss_900: { name: '开放式搁板(不锈钢) W900 + 施工套件', g1: 61500 + 10400, g2: 61500 + 10400 },
+      ss_1200: { name: '开放式搁板(不锈钢) W1200 + 施工套件', g1: 74700 + 10400, g2: 74700 + 10400 },
+      ss_1500: { name: '开放式搁板(不锈钢) W1500 + 施工套件', g1: 123000 + 13800, g2: 123000 + 13800 },
+      ss_1800: { name: '开放式搁板(不锈钢) W1800 + 施工套件', g1: 123000 + 17200, g2: 123000 + 17200 },
+      mel_600: { name: '开放式搁板(美耐板壁挂) W600 + 施工套件', g1: 21500 + 16500, g2: 21500 + 16500 },
+      mel_900: { name: '开放式搁板(美耐板壁挂) W900 + 施工套件', g1: 26200 + 16500, g2: 26200 + 16500 },
+      mel_1200: { name: '开放式搁板(美耐板壁挂) W1200 + 施工套件', g1: 31100 + 16500, g2: 31100 + 16500 },
+      mel_1800: { name: '开放式搁板(美耐板壁挂) W1800 + 施工套件', g1: 44600 + 19300, g2: 44600 + 19300 },
+      box_600: { name: '开放式置物架(美耐板框体独立款) W600', g1: 42900, g2: 42900 },
+      box_750: { name: '开放式置物架(美耐板框体独立款) W750', g1: 48400, g2: 48400 },
+      box_900: { name: '开放式置物架(美耐板框体独立款) W900', g1: 53900, g2: 53900 },
+      cab_std_600: { name: '上翻门吊柜·普通(非阻燃)款 W600', g1: 119800, g2: 133100 },
+      cab_std_900: { name: '上翻门吊柜·普通(非阻燃)款 W900', g1: 136800, g2: 138000 },
+      cab_fire_600: { name: '上翻门吊柜·阻燃(不燃)款 W600', g1: 131900, g2: 145200 },
+      cab_fire_900: { name: '上翻门吊柜·阻燃(不燃)款 W900', g1: 136800, g2: 150100 },
+    };
+
+    // ==================== 2. 工具函数（币种格式化、复制、Toast） ====================
+    function toCNY(jpy) {
+      return Math.round(jpy * (state.ratePer100 / 100));
+    }
+
+    function fmtJPY(jpy, plus = false) {
+      return `${plus ? '+' : ''}¥${Math.round(jpy).toLocaleString('en-US')}`;
+    }
+
+    function fmtCNY(jpy, plus = false) {
+      return `${plus ? '+' : ''}约¥${toCNY(jpy).toLocaleString('en-US')}`;
+    }
+
+    function fmtCell(jpy, plus = false) {
+      if (jpy === null || jpy === undefined) return '<span style="color:#A1A1AA;">—</span>';
+      if (state.currency === 'JPY') return fmtJPY(jpy, plus);
+      if (state.currency === 'CNY') return fmtCNY(jpy, plus);
+      return `${fmtJPY(jpy, plus)}<span class="sub-price">${fmtCNY(jpy, plus)}</span>`;
+    }
+
+    function fmtInline(jpy, plus = false) {
+      if (state.currency === 'JPY') return fmtJPY(jpy, plus);
+      if (state.currency === 'CNY') return fmtCNY(jpy, plus);
+      return `${fmtJPY(jpy, plus)} (${fmtCNY(jpy, plus)})`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function copyText(text, successMsg) {
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('请手动复制微信号：7666000');
+        }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function copyWeChat() {
+      copyText('7666000', '微信号 7666000 已复制，去微信添加咨询');
+    }
+
+    function setCurrency(c) {
+      state.currency = c;
+      document.querySelectorAll('[data-curr]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-curr') === c);
+      });
+      renderAll();
+    }
+
+    function updateRate(val) {
+      const n = parseFloat(val);
+      if (!isNaN(n) && n > 0) {
+        state.ratePer100 = n;
+        renderAll();
+      }
+    }
+
+    // ==================== 3. 渲染模块 1：柱状图与 6 大布局 ====================
+    function renderLayoutChart() {
+      const max = 3100000;
+      const mains = LAYOUTS.filter((l) => !l.isCupboard);
+      document.getElementById('layout-chart').innerHTML = mains.map((l) => `
+        <div class="chart-row">
+          <div class="chart-label">${l.short}</div>
+          <div>
+            <div class="bar-line">
+              <div class="bar-track"><div class="bar-fill-no" style="width:${Math.round((l.startNoDw / max) * 100)}%"></div></div>
+              <div class="bar-val mono" style="color:var(--ink-muted);">${fmtInline(l.startNoDw)} 起</div>
+            </div>
+            <div class="bar-line">
+              <div class="bar-track"><div class="bar-fill-with" style="width:${Math.round((l.startWithDw / max) * 100)}%"></div></div>
+              <div class="bar-val mono accent-text">${fmtInline(l.startWithDw)} 起</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getLayoutSVG(id) {
+      if (id === 'type_i') {
+        return `<svg viewBox="0 0 420 195" style="width:100%;height:auto;" fill="none">
+          <rect x="30" y="26" width="360" height="10" fill="#E4E4E7"/>
+          <text x="210" y="20" text-anchor="middle" fill="#52525B" font-size="11">靠墙面（一字型）</text>
+          <rect x="40" y="36" width="340" height="72" rx="3" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+          <rect x="64" y="48" width="66" height="48" rx="2" fill="#F4F4F5" stroke="#52525B" stroke-width="1.4"/>
+          <circle cx="84" cy="64" r="8" stroke="#18181B"/><circle cx="110" cy="64" r="8" stroke="#18181B"/><circle cx="97" cy="84" r="6" stroke="#18181B"/>
+          <rect x="258" y="48" width="88" height="48" rx="3" fill="#F7F7F5" stroke="#52525B" stroke-width="1.4"/>
+          <circle cx="302" cy="72" r="5" fill="#CBD5E1"/>
+          <line x1="40" y1="134" x2="380" y2="134" stroke="#1F4E43" stroke-width="1.5"/>
+          <text x="210" y="152" text-anchor="middle" fill="#1F4E43" font-size="12" font-weight="700">面宽 W 2400 / 2550 / 2700 mm</text>
+          <line x1="20" y1="36" x2="20" y2="108" stroke="#52525B" stroke-width="1.5"/>
+          <text x="14" y="74" text-anchor="middle" fill="#52525B" font-size="11" font-weight="600" transform="rotate(-90 14 74)">进深650</text>
+          <text x="210" y="176" text-anchor="middle" fill="#52525B" font-size="11">操作台高 H 864 mm</text>
+        </svg>`;
+      }
+      if (id === 'peninsula' || id === 'island') {
+        const isIsl = id === 'island';
+        return `<svg viewBox="0 0 420 195" style="width:100%;height:auto;" fill="none">
+          ${!isIsl ? '<rect x="30" y="30" width="12" height="96" fill="#CBD5E1"/><text x="21" y="80" text-anchor="middle" fill="#52525B" font-size="10" transform="rotate(-90 21 80)">靠墙侧</text>' : ''}
+          <rect x="42" y="30" width="336" height="96" rx="3" fill="#FFFFFF" stroke="#18181B" stroke-width="2"/>
+          <line x1="42" y1="62" x2="378" y2="62" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+          <text x="210" y="50" text-anchor="middle" fill="#94A3B8" font-size="10">餐厅侧开放互动区</text>
+          <rect x="66" y="70" width="66" height="44" rx="2" fill="#F4F4F5" stroke="#52525B" stroke-width="1.4"/>
+          <line x1="66" y1="64" x2="136" y2="64" stroke="#1F4E43" stroke-width="2.5"/>
+          <rect x="256" y="70" width="88" height="44" rx="3" fill="#F7F7F5" stroke="#52525B" stroke-width="1.4"/>
+          <line x1="42" y1="146" x2="378" y2="146" stroke="#1F4E43" stroke-width="1.5"/>
+          <text x="210" y="164" text-anchor="middle" fill="#1F4E43" font-size="12" font-weight="700">${isIsl ? '面宽 W 2596 mm（四面独立）' : '面宽 W 2573 mm（单侧靠墙）'}</text>
+          <line x1="392" y1="30" x2="392" y2="126" stroke="#52525B" stroke-width="1.5"/>
+          <text x="404" y="80" text-anchor="middle" fill="#52525B" font-size="11" font-weight="600" transform="rotate(90 404 80)">进深900</text>
+          <text x="210" y="185" text-anchor="middle" fill="#52525B" font-size="11">操作台高 H 864 mm</text>
+        </svg>`;
+      }
+      if (id === 'ii_peninsula' || id === 'ii_island') {
+        const sw = id === 'ii_peninsula' ? '1823' : '1846';
+        return `<svg viewBox="0 0 420 205" style="width:100%;height:auto;" fill="none">
+          <rect x="85" y="16" width="250" height="8" fill="#E4E4E7"/>
+          <rect x="85" y="24" width="250" height="50" rx="3" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+          <rect x="108" y="32" width="58" height="34" rx="2" fill="#F4F4F5" stroke="#52525B"/>
+          <text x="245" y="53" text-anchor="middle" fill="#18181B" font-size="11" font-weight="600">炉灶侧 1800 × 进深 650</text>
+          <text x="210" y="94" text-anchor="middle" fill="#1F4E43" font-size="10" font-weight="600">↕ 双排高效转身操作过道</text>
+          ${id === 'ii_peninsula' ? '<rect x="73" y="108" width="12" height="66" fill="#CBD5E1"/>' : ''}
+          <rect x="85" y="108" width="250" height="66" rx="3" fill="#FFFFFF" stroke="#18181B" stroke-width="1.8"/>
+          <rect x="168" y="118" width="84" height="44" rx="3" fill="#F7F7F5" stroke="#52525B"/>
+          <text x="210" y="194" text-anchor="middle" fill="#1F4E43" font-size="11" font-weight="700">水槽侧 W ${sw} × 进深 900 × 高 864 mm</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 420 190" style="width:100%;height:auto;" fill="none">
+        <line x1="40" y1="154" x2="380" y2="154" stroke="#CBD5E1" stroke-width="1.5"/>
+        <rect x="80" y="56" width="260" height="8" fill="#18181B"/>
+        <rect x="86" y="64" width="248" height="30" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5"/>
+        <rect x="86" y="94" width="248" height="60" fill="#F7F7F5" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+        <line x1="86" y1="64" x2="86" y2="154" stroke="#52525B" stroke-width="3"/>
+        <line x1="334" y1="64" x2="334" y2="154" stroke="#52525B" stroke-width="3"/>
+        <text x="210" y="83" text-anchor="middle" fill="#18181B" font-size="11" font-weight="600">单层抽屉 / 三层抽屉备餐台</text>
+        <text x="210" y="178" text-anchor="middle" fill="#1F4E43" font-size="12" font-weight="700">可选面宽 W 1500 / 1800 mm</text>
+      </svg>`;
+    }
+
+    function renderLayouts() {
+      document.getElementById('layout-tabs').innerHTML = LAYOUTS.map((l) => `
+        <button type="button" class="tab-btn ${l.id === state.activeLayout ? 'active' : ''}" onclick="selectLayout('${l.id}')">${l.short}</button>
+      `).join('');
+
+      const l = LAYOUTS.find((x) => x.id === state.activeLayout);
+      const container = document.getElementById('layout-detail');
+
+      if (l.isCupboard) {
+        container.innerHTML = `
+          <div>
+            <div class="svg-stage">${getLayoutSVG(l.id)}</div>
+            <h3 style="margin:16px 0 6px; font-size:20px;">${l.name}</h3>
+            <p style="margin:0 0 12px; font-size:13px; color:var(--ink-muted);">${l.desc}</p>
+            <div class="badge badge-soft mono" style="margin-bottom:12px;">${l.dims}</div>
+            <div class="notice-amber">${l.badgeNote}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div>
+              <div style="font-size:14px; font-weight:700; margin-bottom:8px;">单层抽屉备餐台（起步 ${fmtInline(502400)}）</div>
+              <div class="table-wrap"><table>
+                <thead><tr><th>配置项 / 门板系列</th><th class="num-cell">面宽 1500mm</th><th class="num-cell">面宽 1800mm</th></tr></thead>
+                <tbody>
+                  <tr><td>升级款 2 级</td><td class="num-cell">${fmtCell(l.d1.g2['1500'])}</td><td class="num-cell">${fmtCell(l.d1.g2['1800'])}</td></tr>
+                  <tr><td>标准级 1 级</td><td class="num-cell">${fmtCell(l.d1.g1['1500'])}</td><td class="num-cell">${fmtCell(l.d1.g1['1800'])}</td></tr>
+                  <tr><td>升级美耐板台面（加价差额）</td><td class="num-cell accent-text">${fmtCell(l.d1.mel['1500'], true)}</td><td class="num-cell accent-text">${fmtCell(l.d1.mel['1800'], true)}</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+            <div>
+              <div style="font-size:14px; font-weight:700; margin-bottom:8px;">三层抽屉备餐台（起步 ${fmtInline(634000)}）</div>
+              <div class="table-wrap"><table>
+                <thead><tr><th>配置项 / 门板系列</th><th class="num-cell">面宽 1500mm</th><th class="num-cell">面宽 1800mm</th></tr></thead>
+                <tbody>
+                  <tr><td>升级款 2 级</td><td class="num-cell">${fmtCell(l.d3.g2['1500'])}</td><td class="num-cell">${fmtCell(l.d3.g2['1800'])}</td></tr>
+                  <tr><td>标准级 1 级</td><td class="num-cell">${fmtCell(l.d3.g1['1500'])}</td><td class="num-cell">${fmtCell(l.d3.g1['1800'])}</td></tr>
+                  <tr><td>升级美耐板台面（加价差额）</td><td class="num-cell accent-text">${fmtCell(l.d3.mel['1500'], true)}</td><td class="num-cell accent-text">${fmtCell(l.d3.mel['1800'], true)}</td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const ths = l.widths.map((w) => `<th class="num-cell">面宽 ${w}mm</th>`).join('');
+      const tds = (obj, plus = false, accent = false) =>
+        l.widths.map((w) => `<td class="num-cell ${accent ? 'accent-text' : ''}">${fmtCell(obj[w], plus)}</td>`).join('');
+
+      container.innerHTML = `
+        <div>
+          <div class="svg-stage">${getLayoutSVG(l.id)}</div>
+          <h3 style="margin:16px 0 6px; font-size:20px;">${l.name}</h3>
+          <p style="margin:0 0 12px; font-size:13px; color:var(--ink-muted);">${l.desc}</p>
+          <div class="badge badge-soft mono" style="margin-bottom:12px;">${l.dims}</div>
+          ${l.badgeNote ? `<div class="notice-amber">${l.badgeNote}</div>` : ''}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <strong style="font-size:14px;">无洗碗机方案</strong>
+              <span class="mono" style="font-size:12px; color:var(--ink-muted);">${fmtInline(l.startNoDw)} 起</span>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>配置项</th>${ths}</tr></thead>
+              <tbody>
+                <tr><td>门板系列 · 升级款 2 级</td>${tds(l.noDw.g2)}</tr>
+                <tr><td>门板系列 · 标准级 1 级</td>${tds(l.noDw.g1)}</tr>
+                <tr><td>升级美耐板台面（不锈钢基础上加价）</td>${tds(l.noDw.mel, true, true)}</tr>
+                <tr><td>选配三层抽屉 (W450) · 2 级</td>${tds(l.noDw.d450.g2, true)}</tr>
+                <tr><td>选配三层抽屉 (W450) · 1 级</td>${tds(l.noDw.d450.g1, true)}</tr>
+                <tr><td>选配三层抽屉 (W600) · 2 级${l.id === 'type_i' ? ' <small style="color:#A1A1AA;">(2400不可选)</small>' : ''}</td>${tds(l.noDw.d600.g2, true)}</tr>
+                <tr><td>选配三层抽屉 (W600) · 1 级${l.id === 'type_i' ? ' <small style="color:#A1A1AA;">(2400不可选)</small>' : ''}</td>${tds(l.noDw.d600.g1, true)}</tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <strong style="font-size:14px; color:var(--forest);">含嵌入式洗碗机方案</strong>
+              <span class="mono accent-text" style="font-size:12px;">${fmtInline(l.startWithDw)} 起</span>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>配置项</th>${ths}</tr></thead>
+              <tbody>
+                <tr><td>门板系列 · 升级款 2 级</td>${tds(l.withDw.g2)}</tr>
+                <tr><td>门板系列 · 标准级 1 级</td>${tds(l.withDw.g1)}</tr>
+                <tr><td>升级美耐板台面（不锈钢基础上加价）</td>${tds(l.withDw.mel, true, true)}</tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectLayout(id) {
+      state.activeLayout = id;
+      renderLayouts();
+    }
+
+    // ==================== 4. 渲染模块 2：柜体结构 ====================
+    function selectZone(id) {
+      state.activeZone = id;
+      ['heater', 'drawer', 'sink', 'plumbing'].forEach((k) => {
+        document.getElementById(`hs-${k}`).classList.toggle('active', k === id);
+      });
+      document.querySelectorAll('.zone-pill').forEach((p) => {
+        p.classList.toggle('active', p.getAttribute('data-zone') === id);
+      });
+
+      const z = ZONES[id];
+      document.getElementById('zone-detail').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:20px;">${z.title}</h3>
+          <span class="badge badge-soft mono">${z.tag}</span>
+        </div>
+        <p style="margin:0 0 14px; font-size:13px; color:var(--ink-muted);">${z.desc}</p>
+        ${z.opts.map((o) => `
+          <div class="opt-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:14px;">${o.name}</strong>
+              <span class="mono accent-text" style="font-size:13px;">${o.price === 0 ? '+¥0' : fmtInline(o.price, true)}</span>
+            </div>
+            <div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">${o.note}</div>
+          </div>
+        `).join('')}
+        ${z.warn ? `<div class="notice-amber" style="margin-top:10px;">${z.warn}</div>` : ''}
+      `;
+    }
+
+    // ==================== 5. 渲染模块 3：移动推车与墙面收纳 ====================
+    function renderWagonsAndWalls() {
+      document.getElementById('wagons-container').innerHTML = WAGONS.map((w) => `
+        <div class="card item-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+              <h4 style="margin:0; font-size:16px;">${w.name}</h4>
+              <span class="mono accent-text" style="font-size:13px;">${fmtInline(w.start)} 起</span>
+            </div>
+            <div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">${w.meta}</div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>门板系列</th>${w.cols.map((c) => `<th class="num-cell">${c}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${w.rows.map((r) => `<tr><td>${r.label}</td>${r.vals.map((v) => `<td class="num-cell">${fmtCell(v)}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table></div>
+        </div>
+      `).join('');
+
+      document.getElementById('wall-container').innerHTML = `
+        <div class="card item-card">
+          <div>
+            <h4 style="margin:0; font-size:16px;">1. 开放式搁板（不锈钢款） · 起步价 ${fmtInline(68500)} 起</h4>
+            <div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">明确构成 = 600mm 搁板本体（${fmtInline(61500)}）+ 不锈钢搁板施工套件（${fmtInline(7000)}）</div>
+          </div>
+          <div class="two-col-grid" style="margin-top:0;">
+            <div class="table-wrap"><table>
+              <thead><tr><th>搁板本体面宽</th><th class="num-cell">单价</th></tr></thead>
+              <tbody>
+                <tr><td>W600 / W750 / W900</td><td class="num-cell">${fmtCell(61500)}</td></tr>
+                <tr><td>W1050 / W1200</td><td class="num-cell">${fmtCell(74700)}</td></tr>
+                <tr><td>W1350 / W1500 / W1650 / W1800</td><td class="num-cell">${fmtCell(123000)}</td></tr>
+              </tbody>
+            </table></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>不锈钢搁板施工套件（必配）</th><th class="num-cell">单价</th></tr></thead>
+              <tbody>
+                <tr><td>适用 W600 ~ 750</td><td class="num-cell">${fmtCell(7000)}</td></tr>
+                <tr><td>适用 W900 ~ 1200</td><td class="num-cell">${fmtCell(10400)}</td></tr>
+                <tr><td>适用 W1350 ~ 1650</td><td class="num-cell">${fmtCell(13800)}</td></tr>
+                <tr><td>适用 W1800</td><td class="num-cell">${fmtCell(17200)}</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <div class="two-col-grid" style="margin-top:0;">
+          <div class="card item-card">
+            <div>
+              <h4 style="margin:0; font-size:16px;">2. 开放式搁板（美耐板壁挂款） · 起步价 ${fmtInline(38000)} 起</h4>
+              <div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">明确构成 = 600mm 搁板本体（${fmtInline(21500)}）+ 开放式搁板施工套件（${fmtInline(16500)}）</div>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>面宽</th><th class="num-cell">搁板本体</th><th class="num-cell">开放式搁板施工套件</th></tr></thead>
+              <tbody>
+                <tr><td>W600</td><td class="num-cell">${fmtCell(21500)}</td><td class="num-cell" rowspan="6">${fmtCell(16500)}<span class="sub-price">W600~1500 通用</span></td></tr>
+                <tr><td>W750</td><td class="num-cell">${fmtCell(24200)}</td></tr>
+                <tr><td>W900</td><td class="num-cell">${fmtCell(26200)}</td></tr>
+                <tr><td>W1050 / W1200</td><td class="num-cell">${fmtCell(31100)}</td></tr>
+                <tr><td>W1350</td><td class="num-cell">${fmtCell(39100)}</td></tr>
+                <tr><td>W1500</td><td class="num-cell">${fmtCell(42700)}</td></tr>
+                <tr><td>W1650 / W1800</td><td class="num-cell">${fmtCell(44600)}</td><td class="num-cell">${fmtCell(19300)}</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div class="card item-card">
+            <div>
+              <h4 style="margin:0; font-size:16px;">3. 开放式置物架（美耐板框体独立款） · ${fmtInline(42900)} 起</h4>
+              <div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">区别于左侧一字型壁挂搁板，为独立框体结构，无需另购上述施工套件表。</div>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>面宽规格</th><th class="num-cell">单价</th></tr></thead>
+              <tbody>
+                <tr><td>W600</td><td class="num-cell">${fmtCell(42900)}</td></tr>
+                <tr><td>W750</td><td class="num-cell">${fmtCell(48400)}</td></tr>
+                <tr><td>W900</td><td class="num-cell">${fmtCell(53900)}</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div>
+            <h4 style="margin:0; font-size:16px;">4. 上翻门吊柜 · ${fmtInline(119800)} 起</h4>
+            <div style="font-size:12px; color:var(--ink-muted); margin-top:4px;">靠近炉灶明火区周边，按日本消防规范建议选用底部带防火防护的<strong>阻燃（不燃）款</strong>。</div>
+          </div>
+          <div class="two-col-grid" style="margin-top:0;">
+            <div class="table-wrap"><table>
+              <thead><tr><th colspan="4" style="color:var(--ink);">普通（非阻燃）款</th></tr><tr><th>门板系列</th><th class="num-cell">W600</th><th class="num-cell">W750</th><th class="num-cell">W900</th></tr></thead>
+              <tbody>
+                <tr><td>升级款 2 级</td><td class="num-cell">${fmtCell(133100)}</td><td class="num-cell">${fmtCell(135600)}</td><td class="num-cell">${fmtCell(138000)}</td></tr>
+                <tr><td>标准级 1 级</td><td class="num-cell">${fmtCell(119800)}</td><td class="num-cell">${fmtCell(134400)}</td><td class="num-cell">${fmtCell(136800)}</td></tr>
+              </tbody>
+            </table></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th colspan="4" style="color:var(--forest); background:var(--forest-soft);">阻燃（不燃）款（炉灶周边建议选用）</th></tr><tr><th>门板系列</th><th class="num-cell">W600</th><th class="num-cell">W750</th><th class="num-cell">W900</th></tr></thead>
+              <tbody>
+                <tr><td>升级款 2 级</td><td class="num-cell">${fmtCell(145200)}</td><td class="num-cell">${fmtCell(147700)}</td><td class="num-cell">${fmtCell(150100)}</td></tr>
+                <tr><td>标准级 1 级</td><td class="num-cell">${fmtCell(131900)}</td><td class="num-cell">${fmtCell(134400)}</td><td class="num-cell">${fmtCell(136800)}</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 6. DIY 智能选配与实时报价器 ====================
+    function getCfgLayout() { return LAYOUTS.find((x) => x.id === state.cfg.layout); }
+
+    function setCfgLayout(id) {
+      state.cfg.layout = id;
+      const l = getCfgLayout();
+      if (!l.widths.includes(state.cfg.width)) state.cfg.width = l.widths[0];
+      if (id === 'type_i' && state.cfg.width === '2400' && state.cfg.drawer3 === 'w600') state.cfg.drawer3 = 'none';
+      renderConfigurator();
+    }
+
+    function setCfgWidth(w) {
+      state.cfg.width = w;
+      if (state.cfg.layout === 'type_i' && w === '2400' && state.cfg.drawer3 === 'w600') state.cfg.drawer3 = 'none';
+      renderConfigurator();
+    }
+
+    function setCfgDw(has) {
+      state.cfg.dw = has;
+      if (has) state.cfg.drawer3 = 'none';
+      renderConfigurator();
+    }
+
+    function setCfgGrade(g) { state.cfg.grade = g; renderConfigurator(); }
+    function setCfgWorktop(wt) { state.cfg.worktop = wt; renderConfigurator(); }
+    function setCfgDrawer3(d) { state.cfg.drawer3 = d; renderConfigurator(); }
+    function setCfgPlumbing(p) { state.cfg.plumbing = p; renderConfigurator(); }
+
+    function updateCupboardAddon() {
+      state.cfg.cupboard = {
+        type: document.getElementById('cb-type').value,
+        width: document.getElementById('cb-width').value,
+        mel: document.getElementById('cb-mel').value,
+      };
+      renderQuotePanel();
+    }
+
+    function addWagonToQuote() {
+      const key = document.getElementById('wagon-picker').value;
+      state.cfg.wagons.push(key);
+      renderConfigurator();
+    }
+
+    function removeWagon(idx) {
+      state.cfg.wagons.splice(idx, 1);
+      renderConfigurator();
+    }
+
+    function addWallToQuote() {
+      const key = document.getElementById('wall-picker').value;
+      state.cfg.walls.push(key);
+      renderConfigurator();
+    }
+
+    function removeWall(idx) {
+      state.cfg.walls.splice(idx, 1);
+      renderConfigurator();
+    }
+
+    function resetConfig() {
+      state.cfg = {
+        layout: 'type_i', width: '2550', dw: false, grade: 'g1', worktop: 'ss', drawer3: 'none', plumbing: 'cover',
+        cupboard: { type: 'none', width: '1500', mel: 'no' }, wagons: [], walls: [],
+      };
+      document.getElementById('cb-type').value = 'none';
+      document.getElementById('cb-width').value = '1500';
+      document.getElementById('cb-mel').value = 'no';
+      renderConfigurator();
+    }
+
+    function renderConfigurator() {
+      const c = state.cfg;
+      const l = getCfgLayout();
+      const mains = LAYOUTS.filter((x) => !x.isCupboard);
+
+      document.getElementById('cfg-layouts').innerHTML = mains.map((x) => `
+        <button type="button" class="choice-btn ${x.id === c.layout ? 'active' : ''}" onclick="setCfgLayout('${x.id}')">
+          <div class="choice-title">${x.short}</div>
+          <div class="choice-sub">面宽 ${x.widths.join('/')}mm</div>
+        </button>
+      `).join('');
+
+      document.getElementById('cfg-widths').innerHTML = l.widths.map((w) => `
+        <button type="button" class="tab-btn ${w === c.width ? 'active' : ''}" onclick="setCfgWidth('${w}')">面宽 ${w}mm</button>
+      `).join('');
+
+      document.getElementById('cfg-dw').innerHTML = [
+        { v: false, t: '无洗碗机', s: '厨下空间通透' },
+        { v: true, t: '含嵌入式洗碗机', s: '集成洗碗烘干' },
+      ].map((o) => `
+        <button type="button" class="choice-btn ${c.dw === o.v ? 'active' : ''}" onclick="setCfgDw(${o.v})">
+          <div class="choice-title">${o.t}</div><div class="choice-sub">${o.s}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('cfg-grade').innerHTML = [
+        { v: 'g1', t: '标准级 1 级', s: '经典基础饰面' },
+        { v: 'g2', t: '升级款 2 级', s: '高阶质感饰面' },
+      ].map((o) => `
+        <button type="button" class="choice-btn ${c.grade === o.v ? 'active' : ''}" onclick="setCfgGrade('${o.v}')">
+          <div class="choice-title">${o.t}</div><div class="choice-sub">${o.s}</div>
+        </button>
+      `).join('');
+
+      const melPrice = (c.dw ? l.withDw : l.noDw).mel[c.width];
+      document.getElementById('cfg-worktop').innerHTML = [
+        { v: 'ss', t: '标配不锈钢台面', p: '+¥0' },
+        { v: 'mel', t: '升级美耐板（高压防火板）台面', p: fmtInline(melPrice, true) },
+      ].map((o) => `
+        <button type="button" class="choice-btn ${c.worktop === o.v ? 'active' : ''}" onclick="setCfgWorktop('${o.v}')">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <span class="choice-title">${o.t}</span>
+            <span class="mono accent-text" style="font-size:12px;">${o.p}</span>
+          </div>
+        </button>
+      `).join('');
+
+      if (c.dw) {
+        document.getElementById('cfg-drawer3').innerHTML = '<div style="font-size:12px; color:var(--ink-muted); padding:8px; background:var(--bg-page); border-radius:8px;">已选含洗碗机方案，不可同时叠加三层抽屉。</div>';
+      } else {
+        const p450 = l.noDw.d450[c.grade][c.width];
+        const p600 = l.noDw.d600[c.grade][c.width];
+        document.getElementById('cfg-drawer3').innerHTML = [
+          { v: 'none', t: '不选配三层抽屉', p: '+¥0', dis: false },
+          { v: 'w450', t: '选配三层抽屉 (W450)', p: fmtInline(p450, true), dis: false },
+          { v: 'w600', t: '选配三层抽屉 (W600)', p: p600 === null ? '2400mm 不可选' : fmtInline(p600, true), dis: p600 === null },
+        ].map((o) => `
+          <button type="button" ${o.dis ? 'disabled' : `onclick="setCfgDrawer3('${o.v}')"`} class="choice-btn ${c.drawer3 === o.v ? 'active' : ''}">
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <span class="choice-title">${o.t}</span>
+              <span class="mono" style="font-size:12px;">${o.p}</span>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      document.getElementById('cfg-plumbing').innerHTML = `
+        <div class="choice-grid-2">
+          <button type="button" class="choice-btn ${c.plumbing === 'cover' ? 'active' : ''}" onclick="setCfgPlumbing('cover')">
+            <div class="choice-title">管道柜·检修盖板款</div><div class="choice-sub">标配 +¥0</div>
+          </button>
+          <button type="button" class="choice-btn ${c.plumbing === 'drawer' ? 'active' : ''}" onclick="setCfgPlumbing('drawer')">
+            <div class="choice-title">管道柜·抽屉款</div><div class="choice-sub accent-text">${fmtInline(33000, true)}</div>
+          </button>
+        </div>
+      `;
+
+      document.getElementById('selected-wagons-chips').innerHTML = c.wagons.map((k, i) => `
+        <span class="addon-chip">${WAGON_CATALOG[k].name}<button type="button" onclick="removeWagon(${i})">×</button></span>
+      `).join('');
+
+      document.getElementById('selected-walls-chips').innerHTML = c.walls.map((k, i) => `
+        <span class="addon-chip">${WALL_CATALOG[k].name}<button type="button" onclick="removeWall(${i})">×</button></span>
+      `).join('');
+
+      renderQuotePanel();
+    }
+
+    function buildQuoteLines() {
+      const c = state.cfg;
+      const l = getCfgLayout();
+      const plan = c.dw ? l.withDw : l.noDw;
+      const gLabel = c.grade === 'g1' ? '标准级1级' : '升级款2级';
+      const lines = [];
+
+      lines.push({ label: `${l.name} · 面宽 ${c.width}mm · ${c.dw ? '含嵌入式洗碗机' : '无洗碗机'} · ${gLabel}`, jpy: plan[c.grade][c.width] });
+      if (c.worktop === 'mel') lines.push({ label: '升级美耐板（高压防火板）台面', jpy: plan.mel[c.width] });
+      if (!c.dw && c.drawer3 === 'w450') lines.push({ label: `选配三层抽屉 (W450 · ${gLabel})`, jpy: l.noDw.d450[c.grade][c.width] });
+      if (!c.dw && c.drawer3 === 'w600') lines.push({ label: `选配三层抽屉 (W600 · ${gLabel})`, jpy: l.noDw.d600[c.grade][c.width] });
+      if (c.plumbing === 'drawer') lines.push({ label: '管道柜升级：抽屉款', jpy: 33000 });
+
+      if (c.cupboard.type !== 'none') {
+        const cb = LAYOUTS.find((x) => x.isCupboard);
+        const set = c.cupboard.type === '1d' ? cb.d1 : cb.d3;
+        const tName = c.cupboard.type === '1d' ? '单层抽屉备餐台' : '三层抽屉备餐台';
+        lines.push({ label: `餐边柜：${tName} (W${c.cupboard.width} · ${gLabel})`, jpy: set[c.grade][c.cupboard.width] });
+        if (c.cupboard.mel === 'yes') lines.push({ label: `餐边柜升级美耐板台面 (W${c.cupboard.width})`, jpy: set.mel[c.cupboard.width] });
+      }
+
+      c.wagons.forEach((k) => {
+        const w = WAGON_CATALOG[k];
+        lines.push({ label: `${w.name} (${gLabel})`, jpy: w[c.grade] });
+      });
+
+      c.walls.forEach((k) => {
+        const w = WALL_CATALOG[k];
+        lines.push({ label: w.name, jpy: w[c.grade] });
+      });
+
+      return lines;
+    }
+
+    function renderQuotePanel() {
+      const lines = buildQuoteLines();
+      const total = lines.reduce((s, x) => s + x.jpy, 0);
+
+      document.getElementById('quote-items').innerHTML = lines.map((x) => `
+        <div class="quote-item"><span>${x.label}</span><span class="q-price">${fmtJPY(x.jpy)}</span></div>
+      `).join('');
+
+      document.getElementById('q-jpy').textContent = fmtJPY(total);
+      document.getElementById('q-cny').textContent = fmtCNY(total);
+      document.getElementById('q-rate').textContent = state.ratePer100.toFixed(2);
+    }
+
+    function copyQuoteList() {
+      const lines = buildQuoteLines();
+      const total = lines.reduce((s, x) => s + x.jpy, 0);
+      const text = [
+        '【EIDAI 永大产业 · 门式框架厨房 forma 选配报价清单（2026年7月改定版）】',
+        ...lines.map((x, i) => `${i + 1}. ${x.label}：${fmtJPY(x.jpy)}`),
+        '----------------------------------------',
+        `日元建议零售价合计（不含税及安装费）：${fmtJPY(total)}`,
+        `人民币估算参考（100 JPY = ${state.ratePer100.toFixed(2)} CNY）：${fmtCNY(total)}`,
+        '咨询微信：7666000 ｜ 联系电话：13456777577',
+      ].join('\n');
+      copyText(text, '配置清单已复制，请发送至微信 7666000 获取落地报价');
+    }
+
+    // ==================== 7. 统一初始化 ====================
+    function renderAll() {
+      renderLayoutChart();
+      renderLayouts();
+      selectZone(state.activeZone);
+      renderWagonsAndWalls();
+      renderConfigurator();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-curr]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-curr') === state.currency);
+      });
+      renderAll();
+    });
+  </script>
+</body>
+</html>
